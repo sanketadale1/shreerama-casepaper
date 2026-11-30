@@ -1,0 +1,6 @@
+{
+  "appId": "in.shreerama.casepaper",
+  "appName": "श्रीरमा केस पेपर",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

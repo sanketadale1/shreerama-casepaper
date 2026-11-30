@@ -1,0 +1,17 @@
+rules_version = '2';
+// श्रीरमा केस पेपर — फक्त टीममधील ई-मेलना प्रवेश. Only these team e-mails can read/write patient data.
+// नवीन सदस्य जोडताना: Authentication मध्ये user बनवा + खालील यादीत त्यांचा ई-मेल (small letters) जोडा → Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isTeam() {
+      return request.auth != null && request.auth.token.email in [
+        'doctor@example.com',
+        'pharmacy@example.com',
+        'accounts@example.com'
+      ];
+    }
+    match /{document=**} {
+      allow read, write: if isTeam();
+    }
+  }
+}
